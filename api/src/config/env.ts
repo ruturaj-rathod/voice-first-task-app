@@ -10,6 +10,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production"]).default("development"),
   PORT: z.string().transform(Number).default(3000),
   MONGO_URI: z.url(),
+  JWT_SECRET: z.string(),
+  JWT_TTL: z.string().transform(Number).default(3600),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

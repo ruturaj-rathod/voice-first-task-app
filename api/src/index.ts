@@ -1,6 +1,11 @@
-import { env } from "./config/env.js";
 import express, { Request, Response } from "express";
+
 import { connectDB, disconnectDB } from "./config/db.js";
+import { env } from "./config/env.js";
+import { errorHandler } from "./middlewares/error.js";
+
+// Routes
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 
@@ -9,6 +14,10 @@ app.use(express.json());
 app.get("/api", (_req: Request, res: Response) => {
   res.json({ status: "ok", environment: env.NODE_ENV });
 });
+
+app.use("/api/auth", authRoutes);
+
+app.use(errorHandler);
 
 const startServer = async () => {
   await connectDB();
