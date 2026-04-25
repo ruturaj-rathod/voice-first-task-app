@@ -1,0 +1,34 @@
+name: voice_first_task_app
+
+services:
+  mongo:
+    image: mongo:8.2.7
+    container_name: voice_first_task_mongo
+
+    ports:
+      - "27017:27017"
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+
+    volumes:
+      - voice_first_task_mongo_data:/data/db
+
+    networks:
+      - voice_first_task_network
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  voice_first_task_mongo_data:
+    name: voice_first_task_mongo_data
+
+networks:
+  voice_first_task_network:
+    name: voice_first_task_network
+    driver: bridge
