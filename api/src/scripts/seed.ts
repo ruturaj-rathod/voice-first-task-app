@@ -4,14 +4,14 @@ import { fileURLToPath } from "url";
 import bcrypt from "bcrypt";
 import mongoose from "mongoose";
 
-import { connectDB, disconnectDB } from "../src/config/db.js";
-import { User } from "../src/models/user.js";
-import { Task } from "../src/models/task.js";
+import { connectDB, disconnectDB } from "../config/db.js";
+import { User } from "../models/user.js";
+import { Task } from "../models/task.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const dataDir = path.join(__dirname, "../data");
+const dataDir = path.join(__dirname, "../../data");
 
 // Helper to parse CSV manually
 const parseCSV = (filepath: string) => {

@@ -9,6 +9,7 @@ A RESTful API built with **Express**, **TypeScript**, **MongoDB (Mongoose)**, an
 - [Requirements](#requirements)
 - [Environment Variables](#environment-variables)
 - [Setup — Manual](#setup--manual)
+- [Seeding Dummy Data](#seeding-dummy-data)
 - [Setup — Docker Compose](#setup--docker-compose)
 - [Folder Structure](#folder-structure)
 - [API Routes](#api-routes)
@@ -88,6 +89,50 @@ npm run start
 ```
 
 The server will start at **http://localhost:3000**.
+
+---
+
+## Seeding Dummy Data
+
+The project includes a seeder that reads pre-generated CSV files (`data/users.csv` and `data/tasks.csv`) and bulk-inserts ~400 realistic tasks across 3 users into MongoDB. This is useful for testing analytics KPIs on the dashboard.
+
+> ⚠️ **Warning:** The seeder calls `deleteMany` on both collections before inserting. All existing data will be lost.
+
+#### Manual (local MongoDB)
+
+Ensure your `.env` is configured and MongoDB is running, then run the seeder directly with `tsx`:
+
+```bash
+npx tsx src/scripts/seed.ts
+```
+
+This will:
+1. Drop all existing `users` and `tasks` collections
+2. Insert 3 seeded users (passwords are bcrypt-hashed)
+3. Insert all tasks linked to their respective users by `userId`
+
+#### Docker (running against the Compose MongoDB container)
+
+Make sure you are inside the `api/` directory first. If the Compose stack is already running (`docker compose up -d`), follow these three steps:
+
+**Step 1 — Navigate to the `api/` directory**
+
+```bash
+cd api
+```
+
+**Step 2 — Copy the CSV data files into the running API container**
+
+```bash
+docker cp data/. voice_first_task_api:/app/data/
+```
+
+**Step 3 — Run the seed command inside the container**
+
+```bash
+docker exec -it voice_first_task_api npm run seed
+```
+
 
 ---
 
