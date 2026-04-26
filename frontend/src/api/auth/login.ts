@@ -9,7 +9,7 @@ export type LoginBody = {
 }
 
 export interface LoginRes {
-  user: { id: string }
+  user: { id: string; name: string; email: string }
   token: string
 }
 
