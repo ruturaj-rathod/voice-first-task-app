@@ -1,8 +1,9 @@
-import { IUser } from "../models/user.ts";
+import { IUser } from "../models/user.js";
 
 declare global {
   namespace Express {
     interface Request {
+      user?: IUser;
       validatedQuery?: unknown;
     }
   }

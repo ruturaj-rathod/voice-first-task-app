@@ -6,6 +6,7 @@ import { errorHandler } from "./middlewares/error.js";
 
 // Routes
 import authRoutes from "./routes/auth.js";
+import taskRoutes from "./routes/task.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get("/api", (_req: Request, res: Response) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/tasks", taskRoutes);
 
 app.use(errorHandler);
 
