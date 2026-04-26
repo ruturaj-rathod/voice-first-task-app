@@ -1,0 +1,4 @@
+id,name,email,password
+user1,Alice Smith,alice@example.com,Password123!
+user2,Bob Johnson,bob@example.com,Password123!
+user3,Charlie Brown,charlie@example.com,Password123!
