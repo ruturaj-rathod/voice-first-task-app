@@ -49,4 +49,6 @@ const taskSchema = new Schema<ITask>(
   },
 );
 
+taskSchema.index({ title: "text", description: "text" });
+
 export const Task = mongoose.model<ITask>("Task", taskSchema);

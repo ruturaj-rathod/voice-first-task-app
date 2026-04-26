@@ -12,6 +12,7 @@ const envSchema = z.object({
   MONGO_URI: z.url(),
   JWT_SECRET: z.string(),
   JWT_TTL: z.string().transform(Number).default(3600),
+  GEMINI_API_KEY: z.string(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

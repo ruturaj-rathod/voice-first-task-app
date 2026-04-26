@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { errorHandler } from "./middlewares/error.js";
 
 // Routes
+import aiRoutes from "./routes/ai.js";
 import authRoutes from "./routes/auth.js";
 import taskRoutes from "./routes/task.js";
 
@@ -18,6 +19,7 @@ app.get("/api", (_req: Request, res: Response) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use(errorHandler);
 
