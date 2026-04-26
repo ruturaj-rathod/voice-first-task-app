@@ -24,6 +24,42 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: voice_first_task_api
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    env_file:
+      - ./api/.env
+
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+    networks:
+      - voice_first_task_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: voice_first_task_frontend
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - api
+
+    networks:
+      - voice_first_task_network
+
 volumes:
   voice_first_task_mongo_data:
     name: voice_first_task_mongo_data

@@ -49,14 +49,14 @@ export const processUserMessage = async (
 
   const existingTask = extractedInfo.title
     ? await Task.findOne(
-        {
-          createdBy: userId,
-          $text: { $search: extractedInfo.title },
-        },
-        {
-          score: { $meta: "textScore" },
-        },
-      ).sort({ score: { $meta: "textScore" } })
+      {
+        createdBy: userId,
+        $text: { $search: extractedInfo.title },
+      },
+      {
+        score: { $meta: "textScore" },
+      },
+    ).sort({ score: { $meta: "textScore" } })
     : null;
 
   switch (action) {
