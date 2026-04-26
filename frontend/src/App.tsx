@@ -1,5 +1,11 @@
+import AppRoutes from "./routes"
+
 export function App() {
-  return <div className="flex min-h-svh p-6">Voice First Task App</div>
+  return (
+    <>
+      <AppRoutes />
+    </>
+  )
 }
 
 export default App
