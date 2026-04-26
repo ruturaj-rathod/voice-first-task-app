@@ -1,5 +1,7 @@
 import { useGetTaskKPIsQuery } from "@/api/tasks"
 
+import { TaskList } from "./task-list"
+
 const DashboardPage = () => {
   const { data: kpis, isLoading, isError } = useGetTaskKPIsQuery()
 
@@ -180,6 +182,8 @@ const DashboardPage = () => {
           </div>
         </div>
       </div>
+
+      <TaskList />
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import type { AxiosError } from "axios"
 
 import { AxiosClient } from "../axios-client"
@@ -25,5 +25,6 @@ export function useGetTasksQuery(params: GetTasksQuery = {}) {
       const { data } = await AxiosClient.get("/tasks", { params })
       return data
     },
+    placeholderData: keepPreviousData,
   })
 }
