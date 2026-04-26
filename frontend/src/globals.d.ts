@@ -8,4 +8,9 @@ declare global {
     code?: string
     errors?: { [key: string]: string | string[] }
   }
+
+  interface Window {
+    SpeechRecognition: typeof SpeechRecognition
+    webkitSpeechRecognition: typeof SpeechRecognition
+  }
 }
