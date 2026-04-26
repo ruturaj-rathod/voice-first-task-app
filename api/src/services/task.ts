@@ -98,3 +98,123 @@ export const deleteTask = async (
 
   return task;
 };
+
+export const getTaskKPIs = async (userId: mongoose.Types.ObjectId) => {
+  const now = new Date();
+
+  const [result] = await Task.aggregate([
+    { $match: { createdBy: userId } },
+    {
+      $facet: {
+        totalTasks: [{ $count: "count" }],
+        completedTasks: [
+          { $match: { status: "completed" } },
+          { $count: "count" },
+        ],
+        incompleteTasks: [
+          { $match: { status: "incomplete" } },
+          { $count: "count" },
+        ],
+        canceledTasks: [
+          { $match: { status: "canceled" } },
+          { $count: "count" },
+        ],
+        overdueTasks: [
+          {
+            $match: { status: "incomplete", dueDate: { $lt: now, $ne: null } },
+          },
+          { $count: "count" },
+        ],
+        completedOnTime: [
+          {
+            $match: {
+              status: "completed",
+              $expr: {
+                $and: [
+                  { $ne: ["$dueDate", null] },
+                  { $ne: ["$completedAt", null] },
+                  { $lte: ["$completedAt", "$dueDate"] },
+                ],
+              },
+            },
+          },
+          { $count: "count" },
+        ],
+        completedLate: [
+          {
+            $match: {
+              status: "completed",
+              $expr: {
+                $and: [
+                  { $ne: ["$dueDate", null] },
+                  { $ne: ["$completedAt", null] },
+                  { $gt: ["$completedAt", "$dueDate"] },
+                ],
+              },
+            },
+          },
+          { $count: "count" },
+        ],
+      },
+    },
+    {
+      $project: {
+        totalTasks: {
+          $ifNull: [{ $arrayElemAt: ["$totalTasks.count", 0] }, 0],
+        },
+        completedTasks: {
+          $ifNull: [{ $arrayElemAt: ["$completedTasks.count", 0] }, 0],
+        },
+        incompleteTasks: {
+          $ifNull: [{ $arrayElemAt: ["$incompleteTasks.count", 0] }, 0],
+        },
+        canceledTasks: {
+          $ifNull: [{ $arrayElemAt: ["$canceledTasks.count", 0] }, 0],
+        },
+        overdueTasks: {
+          $ifNull: [{ $arrayElemAt: ["$overdueTasks.count", 0] }, 0],
+        },
+        completedOnTime: {
+          $ifNull: [{ $arrayElemAt: ["$completedOnTime.count", 0] }, 0],
+        },
+        completedLate: {
+          $ifNull: [{ $arrayElemAt: ["$completedLate.count", 0] }, 0],
+        },
+      },
+    },
+  ]);
+
+  const stats = result || {
+    totalTasks: 0,
+    completedTasks: 0,
+    incompleteTasks: 0,
+    canceledTasks: 0,
+    overdueTasks: 0,
+    completedOnTime: 0,
+    completedLate: 0,
+  };
+
+  const {
+    totalTasks,
+    completedTasks,
+    incompleteTasks,
+    canceledTasks,
+    overdueTasks,
+    completedOnTime,
+    completedLate,
+  } = stats;
+
+  const completionRate =
+    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+
+  return {
+    totalTasks,
+    completedTasks,
+    incompleteTasks,
+    canceledTasks,
+    overdueTasks,
+    completedOnTime,
+    completedLate,
+    completionRate,
+  };
+};

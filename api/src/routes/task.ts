@@ -20,6 +20,7 @@ router.get(
   validate(getTasksQuerySchema, "query"),
   taskController.getTasks,
 );
+router.get("/kpi", taskController.getTaskKPIs);
 router.get(
   "/:id",
   validate(taskIdParamSchema, "params"),

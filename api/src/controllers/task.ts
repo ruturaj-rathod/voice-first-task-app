@@ -107,3 +107,18 @@ export const deleteTask = async (
     next(error);
   }
 };
+
+export const getTaskKPIs = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    const user = req.user as IUser;
+    const kpis = await taskService.getTaskKPIs(user._id);
+
+    res.status(200).json(kpis);
+  } catch (error) {
+    next(error);
+  }
+};
