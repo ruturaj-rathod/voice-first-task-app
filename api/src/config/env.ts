@@ -13,6 +13,7 @@ const envSchema = z.object({
   JWT_SECRET: z.string(),
   JWT_TTL: z.string().transform(Number).default(3600),
   GEMINI_API_KEY: z.string(),
+  ASSEMBLY_AI_API_KEY: z.string(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
