@@ -6,18 +6,32 @@ import ChatPage from "@/module/chat"
 import DashboardPage from "@/module/dashboard"
 import HomePage from "@/module/home"
 
+import AuthGuard from "./auth-guard"
+
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: HomePage,
+    element: (
+      <AuthGuard>
+        <HomePage />
+      </AuthGuard>
+    ),
   },
   {
     path: ROUTE_PATH.DASHBOARD,
-    Component: DashboardPage,
+    element: (
+      <AuthGuard>
+        <DashboardPage />
+      </AuthGuard>
+    ),
   },
   {
     path: ROUTE_PATH.CHAT,
-    Component: ChatPage,
+    element: (
+      <AuthGuard>
+        <ChatPage />
+      </AuthGuard>
+    ),
   },
   {
     path: `${ROUTE_PATH.AUTH}/*`,
